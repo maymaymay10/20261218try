@@ -6,8 +6,22 @@ export default async (event) => {
       'https://data.taipei/api/v1/dataset/40d79051-1839-4d00-855f-be88f1e06caf?scope=resourceAquire&limit=1000',
     )
 
-    // 去掉「動物醫院」，剩下「大安區」
-    const area = event.message.text.replace('動物醫院', '').trim()
+    // 去掉「動物醫院」和把"一段"變成"1段"，剩下「大安區」
+    const area = event.message.text
+      .replace('動物醫院', '')
+      .replace('動物診所', '')
+      .replace('醫院', '')
+      .replace('診所', '')
+      .replace('一段', '1段')
+      .replace('二段', '2段')
+      .replace('三段', '3段')
+      .replace('四段', '4段')
+      .replace('五段', '5段')
+      .replace('六段', '6段')
+      .replace('七段', '7段')
+      .replace('八段', '8段')
+      .replace('九段', '9段')
+      .trim()
 
     // 留下地址有「大安區」的，只拿 3 家
     const vets = data.result.results
