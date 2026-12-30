@@ -1,0 +1,34 @@
+import axios from 'axios'
+
+export default async (event) => {
+  try {
+    const { data } = await axios.get(
+      'https://data.taipei/api/v1/dataset/40d79051-1839-4d00-855f-be88f1e06caf?scope=resourceAquire&limit=1000',
+    )
+
+    // 去掉「動物醫院」，剩下「大安區」
+    const area = event.message.text.replace('動物醫院', '').trim()
+
+    // 留下地址有「大安區」的，只拿 3 家
+    const vets = data.result.results
+      .filter((value) => {
+        return value.地址.includes(area)
+      })
+      .slice(0, 3)
+
+    if (vets.length === 0) {
+      await event.reply('找不到，請輸入臺北市的行政區，例如：動物醫院 大安區')
+      return
+    }
+
+    // 每一家變成一段文字
+    const texts = vets.map((value) => {
+      return `🏥 ${value.動物醫院名稱}\n📍 ${value.地址}\n📞 02-${value.電話}`
+    })
+
+    await event.reply(texts.join('\n\n'))
+  } catch (error) {
+    console.error(error)
+    await event.reply('資料暫時無法取得，請稍後再試')
+  }
+}
