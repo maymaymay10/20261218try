@@ -29,9 +29,8 @@ export default async (event) => {
         return value.地址.includes(area)
       })
       .slice(0, 3)
-
-    if (vets.length === 0) {
-      await event.reply('找不到，請輸入臺北市的行政區，例如：動物醫院 大安區')
+    if (area === '' || vets.length === 0) {
+      await event.reply('請輸入臺北市的行政區或路名，例如：\n大安區動物醫院\n興隆路三段診所')
       return
     }
 
